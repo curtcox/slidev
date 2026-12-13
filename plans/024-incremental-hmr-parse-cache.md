@@ -3,7 +3,7 @@
 > **Executor instructions**: This is a **performance** change with real
 > correctness risk (cache invalidation). Measure first, change second, and keep
 > a fast escape hatch. Run the full suite after each step. Honor STOP conditions.
-> When done, update the status row in `plans/README.md`.
+> When done, tick its task in `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/parser/src/fs.ts packages/parser/src/core.ts packages/slidev/node/vite/loaders.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -131,7 +131,7 @@ preparser-extension changes bust the cache.
 - [ ] Preparser-extension changes correctly invalidate the cache
 - [ ] `pnpm build && pnpm typecheck && pnpm test -- parser` pass
 - [ ] Only in-scope files modified (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

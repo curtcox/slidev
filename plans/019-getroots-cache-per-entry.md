@@ -2,8 +2,8 @@
 
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result. If anything in "STOP
-> conditions" occurs, stop and report. When done, update the status row in
-> `plans/README.md`.
+> conditions" occurs, stop and report. When done, tick its task in
+> `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/slidev/node/resolver.ts packages/slidev/node/resolver.test.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -148,7 +148,7 @@ review + the existing suite.
 - [ ] No-arg `getRoots()` returns the most-recently-resolved roots (throws only if none yet)
 - [ ] `pnpm build && pnpm test -- resolver && pnpm typecheck` all pass
 - [ ] Only `resolver.ts` (+ optional test) modified (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

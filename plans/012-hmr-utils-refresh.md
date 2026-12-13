@@ -2,8 +2,8 @@
 
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result. If anything in "STOP
-> conditions" occurs, stop and report. When done, update the status row in
-> `plans/README.md`.
+> conditions" occurs, stop and report. When done, tick its task in
+> `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/slidev/node/vite/loaders.ts packages/slidev/node/options.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -103,7 +103,7 @@ without `await`.
 - [ ] No unawaited `Object.assign(utils, createDataUtils(...))` remains
 - [ ] `pnpm build`, `pnpm typecheck`, `pnpm lint` exit 0
 - [ ] Only `loaders.ts` modified (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

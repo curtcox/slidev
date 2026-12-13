@@ -2,8 +2,8 @@
 
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result. If anything in "STOP
-> conditions" occurs, stop and report. When done, update the status row in
-> `plans/README.md`. Security-hardening change: code + tests only.
+> conditions" occurs, stop and report. When done, tick its task in
+> `TASKS.md`. Security-hardening change: code + tests only.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/slidev/node/vite/monacoWrite.ts packages/slidev/node/vite/serverRef.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -166,7 +166,7 @@ describe('isAllowedWsOrigin', () => {
 - [ ] `isAllowedWsOrigin` is unit-tested
 - [ ] `pnpm build && pnpm typecheck` exit 0
 - [ ] Only in-scope files modified (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

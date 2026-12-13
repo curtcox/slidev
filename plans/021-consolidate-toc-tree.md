@@ -2,8 +2,8 @@
 
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result. If anything in "STOP
-> conditions" occurs, stop and report. When done, update the status row in
-> `plans/README.md`.
+> conditions" occurs, stop and report. When done, tick its task in
+> `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/client/composables/useTocTree.ts packages/slidev/node/commands/export.ts packages/parser/src`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -170,7 +170,7 @@ nesting-rule unification — confirm it's the Step 1 decision, not an accident).
 - [ ] `buildTocTree` is unit-tested
 - [ ] `pnpm build && pnpm typecheck && pnpm test` pass
 - [ ] Only in-scope files modified (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

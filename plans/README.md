@@ -1,8 +1,8 @@
 # Implementation Plans
 
-Open implementation plans for this repository. Completed plans are removed when shipped (history lives in git).
+Open implementation plans for this repository. Completed plans are removed when shipped (history lives in git). Which plans are open, in what order, is tracked in [`TASKS.md`](../TASKS.md): one task per plan.
 
-Each plan is a **self-contained handoff**: read the plan fully before starting, run its drift check and verification commands, honor its STOP conditions, and remove the plan file and its row below when done.
+Each plan is a **self-contained handoff**: read the plan fully before starting, run its drift check and verification commands, honor its STOP conditions, and when done, remove the plan file and tick its task in `TASKS.md`.
 
 Verification baseline for core Slidev packages:
 
@@ -15,27 +15,8 @@ For Slidev Online verification commands, see [`online/README.md`](../online/READ
 
 ## Open plans
 
-Ordered by leverage and dependencies. You may cherry-pick — only the edges in **Dependency notes** are hard requirements.
-
-| Plan | Title | Priority | Effort | Risk | Depends on | Status |
-|------|-------|----------|--------|------|------------|--------|
-| [005](./005-agents-md.md) | Add contributor `AGENTS.md` | P3 | S | LOW | — | TODO |
-| [009](./009-parserangestring-bounds.md) | `parseRangeString` lower-bound / NaN validation | P2 | S | LOW | — | TODO |
-| [010](./010-getslidepath-guard.md) | Harden `getSlidePath` against unknown slide | P2 | S | LOW-MED | — | TODO |
-| [012](./012-hmr-utils-refresh.md) | Fix no-op HMR `utils` refresh (missing `await`) | P2 | S | LOW | — | TODO |
-| [013](./013-build-temp-server-port.md) | Free port + cleanup for build's temp servers | P2 | S-M | MED | — | TODO |
-| [016](./016-confine-export-output-path.md) | Confine export output path from deck `exportFilename` | P2 | S | LOW | — | TODO |
-| [017](./017-ws-origin-validation.md) | Validate WebSocket Origin on privileged ws handlers | P2 | M | MED | — | TODO |
-| [018](./018-server-side-remote-auth.md) | Enforce `--remote` auth server-side (not just client) | P3 | M-L | MED | — | TODO |
-| [019](./019-getroots-cache-per-entry.md) | Key `getRoots()` cache by entry (multi-entry build/export) | P2 | M | MED | — | TODO |
-| [020](./020-getslide-lookup-map.md) | O(1) slide lookup Map (fix O(n²) TOC) | P2 | S | LOW | — | TODO |
-| [021](./021-consolidate-toc-tree.md) | Consolidate divergent `addToTree` TOC builders | P2 | M | MED | — | TODO |
-| [022](./022-export-pipeline-tests.md) | Test the export pipeline (characterization tests) | P1 | M | LOW | — | TODO |
-| [023](./023-decompose-god-functions.md) | Decompose god functions in `export.ts`/`cli.ts` | P3 | L | MED | 022 | TODO |
-| [024](./024-incremental-hmr-parse-cache.md) | Incremental HMR parse cache | P3 | L | MED | — | TODO |
-| [025](./025-skills-docs-drift-guard.md) | Guard `skills/`-vs-`docs/` drift in CI | P3 | S-M | LOW | — | TODO |
-
-Status values: `TODO` | `IN PROGRESS` | `DEPLOYED` | `DONE` | `BLOCKED` (one-line reason) | `REJECTED` (one-line rationale).
+Each plan is a task in [`TASKS.md`](../TASKS.md), with its priority order and the hard dependencies
+below as `after:`. You may cherry-pick: only the edges in **Dependency notes** are hard requirements.
 
 > **Note on core audit plans (005–025):** These plans were originally authored against commit `c63cb120` (Slidev v52.16.0). Always run each plan's drift check first against current `main`.
 

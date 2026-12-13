@@ -4,7 +4,7 @@
 > plan touching the dev-server trust boundary. Read it fully first. Follow the
 > steps, run every verification, and honor the STOP conditions — several ask you
 > to pause and confirm the approach before writing broad changes. When done,
-> update the status row in `plans/README.md`.
+> tick its task in `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/client/setup/routes.ts packages/slidev/node/vite/loaders.ts packages/slidev/node/vite/monacoWrite.ts packages/slidev/node/vite/serverRef.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -165,7 +165,7 @@ request without the token to `POST /__slidev/slides/1.json` is rejected (`401`).
 - [ ] Token value is never logged or written to disk in plaintext logs
 - [ ] Token verifier is unit-tested
 - [ ] `pnpm build && pnpm typecheck && pnpm lint && pnpm test` pass
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

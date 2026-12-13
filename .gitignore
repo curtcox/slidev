@@ -30,4 +30,5 @@ packages/vscode/syntaxes/codeblock-patch.json
 slides-export.md
 *slides-export.pptx
 .agents
-.claude
+.claude/*
+!.claude/settings.json

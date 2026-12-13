@@ -3,8 +3,8 @@
 > **Executor instructions**: This is a **behavior-preserving refactor** of two
 > critical, high-churn paths. Do it in small, verifiable steps; never change what
 > the code does, only how it's organized. Run the full test suite after each
-> step. Honor the STOP conditions. When done, update the status row in
-> `plans/README.md`.
+> step. Honor the STOP conditions. When done, tick its task in
+> `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- packages/slidev/node/commands/export.ts packages/slidev/node/cli.ts`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
@@ -131,7 +131,7 @@ passes.
 - [ ] All plan 022 tests still pass; export output/snapshots unchanged
 - [ ] (If Step 3 done) serve behavior manually verified unchanged
 - [ ] `pnpm build && pnpm typecheck && pnpm lint && pnpm test` pass
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 

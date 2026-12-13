@@ -1,11 +1,14 @@
 # Plan 005: Add a contributor `AGENTS.md`
 
 > **Executor instructions**: Follow this plan step by step. If anything in
-> "STOP conditions" occurs, stop and report. When done, update the status row
-> in `plans/README.md`.
+> "STOP conditions" occurs, stop and report. When done, tick its task in `TASKS.md`.
 >
 > **Drift check (run first)**: `git diff --stat c63cb120..HEAD -- AGENTS.md CONTRIBUTING.md package.json scripts/publish.mjs`
 > On a mismatch with the excerpts below, treat it as a STOP condition.
+>
+> **Since planned:** `AGENTS.md` (and a `CLAUDE.md` holding `@AGENTS.md`) now exist; `AGENTS.md` holds only a short introduction and the "Work
+> tracking" section (added with `TASKS.md`, 2026-12-12). That change is expected: extend the file
+> rather than create it, and keep that section.
 
 ## Status
 
@@ -109,7 +112,7 @@ factual, matching the current state above):
 - [ ] Every command it names matches a real script in `package.json`
 - [ ] `pnpm lint` exits 0
 - [ ] Only `AGENTS.md` added (`git status`)
-- [ ] `plans/README.md` status row updated
+- [ ] Its task in `TASKS.md` ticked (`tl done`)
 
 ## STOP conditions
 
