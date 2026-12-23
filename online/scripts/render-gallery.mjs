@@ -1,6 +1,6 @@
 import process from 'node:process'
-import { renderGallery } from '../vendor/fragment-kit-v0.4.4/tools/render-gallery.mjs'
-import { serve } from '../vendor/fragment-kit-v0.4.4/tools/serve.mjs'
+import { renderGallery } from '../vendor/fragment-kit-v0.12.1/tools/render-gallery.mjs'
+import { serve } from '../vendor/fragment-kit-v0.12.1/tools/serve.mjs'
 
 const root = new URL('../', import.meta.url)
 const check = process.argv.includes('--check')

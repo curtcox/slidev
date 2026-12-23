@@ -3,13 +3,13 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { walk } from '../vendor/fragment-kit-v0.4.4/tools/lib.mjs'
-import { generateOffline } from '../vendor/fragment-kit-v0.4.4/tools/offline-assets.mjs'
-import { verifyManifest } from '../vendor/fragment-kit-v0.4.4/tools/vendor-sync.mjs'
+import { walk } from '../vendor/fragment-kit-v0.12.1/tools/lib.mjs'
+import { generateOffline } from '../vendor/fragment-kit-v0.12.1/tools/offline-assets.mjs'
+import { verifyManifest } from '../vendor/fragment-kit-v0.12.1/tools/vendor-sync.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const output = path.join(root, 'dist')
-const vendor = 'vendor/fragment-kit-v0.4.4'
+const vendor = 'vendor/fragment-kit-v0.12.1'
 await verifyManifest(path.join(root, vendor))
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const dirty = Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim())

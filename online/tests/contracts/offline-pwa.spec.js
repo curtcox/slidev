@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
 import { expect, test } from '@playwright/test'
-import { adapter, ready } from '../../vendor/fragment-kit-v0.4.4/testing/contract/adapter.js'
+import { adapter, ready } from '../../vendor/fragment-kit-v0.12.1/testing/contract/adapter.js'
 
 test.use({ serviceWorkers: 'allow' })
 test.setTimeout(120000)

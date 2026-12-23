@@ -5,9 +5,9 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { checkVirtualModules } from '../runtime/check-virtual-modules.ts'
-import { check } from '../vendor/fragment-kit-v0.4.4/tools/check.mjs'
-import { generateOffline } from '../vendor/fragment-kit-v0.4.4/tools/offline-assets.mjs'
-import { verifyManifest } from '../vendor/fragment-kit-v0.4.4/tools/vendor-sync.mjs'
+import { check } from '../vendor/fragment-kit-v0.12.1/tools/check.mjs'
+import { generateOffline } from '../vendor/fragment-kit-v0.12.1/tools/offline-assets.mjs'
+import { verifyManifest } from '../vendor/fragment-kit-v0.12.1/tools/vendor-sync.mjs'
 
 execFileSync(process.execPath, [new URL('./render-docs.mjs', import.meta.url).pathname, '--check'], { stdio: 'inherit' })
 
@@ -15,7 +15,7 @@ execFileSync(process.execPath, [new URL('./gen-examples.mjs', import.meta.url).p
 execFileSync(process.execPath, [new URL('./render-gallery.mjs', import.meta.url).pathname, '--check'], { stdio: 'inherit' })
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const kit = path.join(root, 'vendor/fragment-kit-v0.4.4')
+const kit = path.join(root, 'vendor/fragment-kit-v0.12.1')
 await checkVirtualModules()
 await verifyManifest(kit)
 await check({
@@ -23,7 +23,7 @@ await check({
   appConfig: path.join(root, 'dist/fragment-kit.config.json'),
 })
 const html = await fs.readFile(path.join(root, 'dist/index.html'), 'utf8')
-assert.ok(html.includes('slidev-fragment-kit-v0.4.4'))
+assert.ok(html.includes('slidev-fragment-kit-v0.12.1'))
 assert.ok(html.includes('href="manifest.webmanifest"'))
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'dist/manifest.webmanifest'), 'utf8'))
 assert.equal(manifest.name, 'Slidev Online')

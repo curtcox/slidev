@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { it } from 'node:test'
 import { createDocumentLoader, createWorkspaceUrls, readLinkOptions } from '../src/links.js'
-import { createConfig } from '../vendor/fragment-kit-v0.4.4/src/core/config.js'
+import { createConfig } from '../vendor/fragment-kit-v0.12.1/src/core/config.js'
 
 const config = createConfig({
   slug: 'slidev',

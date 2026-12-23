@@ -1,12 +1,12 @@
 {
   "dependencies": {
     "src/examples.js": "57b3053999d55e6b8521071c0819956f8a8a4656f949900e28f49bd820f60aa8",
-    "src/preview-bridge.js": "2257f1146635d8fd3ca42467f1b613712b9f912dc6098b6fffcaeaec5658bb94",
+    "src/preview-bridge.js": "7315d6d4d5c66c14f44a20214439e61cb92455c136cf98d1c4f47b3073da53d6",
     "src/runtime-assets.js": "c03b3ee39f39d98ade4aff537152c193b3d6769ec84fc7a80cd77afa909ebbe1",
-    "src/document-type.js": "f91d196a8eb83046ec2c38a99597e96874edcdb7f372b0de453af25a986f34fa",
-    "gallery.html": "66d2581c24809b933a417e8d61d89c7b9b19d6586e0afb3396c5521804693eed",
-    "style.css": "99d2c6b4518952a4a7aeccbe1f2d68b24e70ce8f24d9f98128acc2dc17114cec",
-    "vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs": "1333545eae17d46e77b190c7120e8b39c156c99b677e55e4a90df9fc37082000",
+    "src/document-type.js": "c67f360dacdeef5c2d7e6f8c4e2c83f89c7bdc5ad6d824017812d323cb574deb",
+    "gallery.html": "54f8a1461804e39ba9302b57781b3589d936d0c6be4d29b75218728ff2514798",
+    "style.css": "59d799fd48958c87e23808f9e137882a31a60c2d7b63014a2063d58ecc1a5969",
+    "vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs": "1333545eae17d46e77b190c7120e8b39c156c99b677e55e4a90df9fc37082000",
     "runtime/dist/diagrams/audit.json": "2f2f4bc9fcf111909a8590a07b7a283524092431df1e6f3213fe661b7907bb59",
     "runtime/dist/diagrams/LICENSE": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
     "runtime/dist/diagrams/mermaid.js": "ec115934d8b78017a00ed55fb690aecf280b8f5278d05a1dc2d58b57ddb761ce",
@@ -96,7 +96,7 @@
     "runtime/dist/sandbox.js": "66cb026029e2660593e285785e1ce76fdf0c787a4d728612d95eb947ff25c4d3",
     "runtime/dist/theme-audit.json": "da95cef7d63b893a029717f7a95cc3bb18b7d8e8d992464974ae82ef35a14db5"
   },
-  "renderer": "423bbf6b54fb6e64ef5bb930345595b0853bb81c3cf9fa123290e5d87fe56e11",
+  "renderer": "6b741b1c8d7f4567bdca388d8ad02bd3780778901abd75bf22dae160518c6236",
   "examples": {
     "clicks": {
       "document": "ac6a94ea14ebce4a6b9c482e8b433bf86234c20879ddee9d8c644b8b95688a9d",

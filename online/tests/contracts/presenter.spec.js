@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { adapter, ready } from '../../vendor/fragment-kit-v0.4.4/testing/contract/adapter.js'
+import { adapter, ready } from '../../vendor/fragment-kit-v0.12.1/testing/contract/adapter.js'
 
 test('presenter view opens in a second window with opaque current/next sandboxes, text notes, timer and two-way sync', async ({ page, context }) => {
   await ready(page)

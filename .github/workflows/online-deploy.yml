@@ -27,4 +27,4 @@ jobs:
         pnpm -C online/runtime build
         node online/scripts/build.mjs --release
       path: online/dist
-      verify-marker: slidev-fragment-kit-v0.4.4
+      verify-marker: slidev-fragment-kit-v0.12.1

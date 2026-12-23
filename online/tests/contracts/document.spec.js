@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { adapter, ready } from '../../vendor/fragment-kit-v0.4.4/testing/contract/adapter.js'
-import { mockHashBinSDK } from '../../vendor/fragment-kit-v0.4.4/testing/fixtures/mock-hashbin.mjs'
+import { adapter, ready } from '../../vendor/fragment-kit-v0.12.1/testing/contract/adapter.js'
+import { mockHashBinSDK } from '../../vendor/fragment-kit-v0.12.1/testing/fixtures/mock-hashbin.mjs'
 
 test('the Ace adapter shares and restores both files without executing a run=0 link', async ({ page }) => {
   await ready(page)
@@ -19,7 +19,7 @@ test('the Ace adapter shares and restores both files without executing a run=0 l
 })
 
 test('closing a QR save does not reopen QR after an unrelated save', async ({ page, context }) => {
-  await context.route('**/vendor/hashbin-sdk-v0.4.0.mjs', route => route.fulfill({ body: mockHashBinSDK, contentType: 'text/javascript' }))
+  await context.route('**/vendor/hashbin-sdk-v0.7.0.mjs', route => route.fulfill({ body: mockHashBinSDK, contentType: 'text/javascript' }))
   await adapter.configureHashBin(context, 'contract-client')
   await ready(page)
   const source = Array.from({ length: 2000 }, (_, index) => `${index.toString(36)}-${(index * 2654435761 >>> 0).toString(36)}`).join(' ')

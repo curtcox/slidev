@@ -54,7 +54,7 @@ jobs:
   kit:
     uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v2
     with:
-      kit-path: online/vendor/fragment-kit-v0.4.4
+      kit-path: online/vendor/fragment-kit-v0.12.1
   fidelity:
     name: Runtime visual fidelity
     runs-on: ubuntu-latest

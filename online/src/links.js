@@ -1,5 +1,5 @@
-import { readResponse, text } from '../vendor/fragment-kit-v0.4.4/src/core/bytes.js'
-import { createUrlState } from '../vendor/fragment-kit-v0.4.4/src/core/url-state.js'
+import { readResponse, text } from '../vendor/fragment-kit-v0.12.1/src/core/bytes.js'
+import { createUrlState } from '../vendor/fragment-kit-v0.12.1/src/core/url-state.js'
 import { slidevDocument } from './document-type.js'
 import { exampleIds } from './example-ids.js'
 
@@ -80,7 +80,7 @@ export function createDocumentLoader({ urlState, store, onOpen, onError, onPendi
         if (state.kind === 'publish') {
           const result = await store.published(state.hash)
           if (result.error)
-            throw new Error(result.error)
+            throw Object.assign(new Error(result.error), { expected: result.expected === true })
           savedCid = result.cid
           return result.snapshot ?? store.load(result.cid)
         }
@@ -113,7 +113,7 @@ export function createDocumentLoader({ urlState, store, onOpen, onError, onPendi
     }
     catch (error) {
       if (current === revision)
-        onError(String(error.message).slice(0, 2000))
+        onError(String(error.message).slice(0, 2000), error)
       return false
     }
     finally {

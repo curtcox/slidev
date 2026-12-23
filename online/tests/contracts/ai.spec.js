@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { adapter, ready } from '../../vendor/fragment-kit-v0.4.4/testing/contract/adapter.js'
+import { adapter, ready } from '../../vendor/fragment-kit-v0.12.1/testing/contract/adapter.js'
 
 test('an accepted AI change cancels a pending typing render and preserves unrelated edits', async ({ page }) => {
   await ready(page)

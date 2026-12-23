@@ -1,9 +1,10 @@
-import { isAppURL } from '../vendor/fragment-kit-v0.4.4/src/core/config.js'
-import { createDialog, download, element } from '../vendor/fragment-kit-v0.4.4/src/ui/dialog.js'
+import { isAppURL } from '../vendor/fragment-kit-v0.12.1/src/core/config.js'
+import { recordStep } from '../vendor/fragment-kit-v0.12.1/src/core/runtime-context.js'
+import { createDialog, download, element } from '../vendor/fragment-kit-v0.12.1/src/ui/dialog.js'
 import { exportPrintableHtml } from './export-html.js'
 import { deckZip } from './zip.js'
 
-export function createFileDialogs({ config, urlState, store, getDocument, getDark = () => false, onLink, onImport, onError }) {
+export function createFileDialogs({ config, urlState, store, getDocument, getDark = () => false, onLink, onImport, onError, onFailure }) {
   const open = createDialog('Open a deck', { id: 'open-dialog' })
   const message = element('p', '', { role: 'status' })
   const fail = (error) => {
@@ -64,8 +65,9 @@ export function createFileDialogs({ config, urlState, store, getDocument, getDar
   zip.onclick = () => {
     try {
       download(deckZip(getDocument()), 'slides.zip')
+      recordStep('downloaded', { as: 'slides.zip' })
     }
-    catch (error) { onError(error.message) }
+    catch (error) { onFailure(error, 'Downloading') }
   }
   downloads.body.append(zip)
   for (const [label, name, type, content] of [
@@ -94,8 +96,9 @@ export function createFileDialogs({ config, urlState, store, getDocument, getDar
         download(new Blob([
           content(),
         ], { type }), name)
+        recordStep('downloaded', { as: name })
       }
-      catch (error) { onError(error.message) }
+      catch (error) { onFailure(error, 'Downloading') }
     }
     downloads.body.append(button)
   }
@@ -121,6 +124,7 @@ export function createFileDialogs({ config, urlState, store, getDocument, getDar
         new Blob([result.html], { type: 'text/html; charset=utf-8' }),
         includeNotes ? 'slides-with-notes.html' : 'slides.html',
       )
+      recordStep('downloaded', { as: 'slides.html', slides: result.slides, notes: includeNotes })
       htmlStatus.textContent = `Downloaded printable HTML (${result.slides} slide${result.slides === 1
         ? ''
         : 's'}). Open it and choose Print → Save as PDF.`

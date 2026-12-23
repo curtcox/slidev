@@ -7,7 +7,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
-import { serve } from '../../vendor/fragment-kit-v0.4.4/tools/serve.mjs'
+import { serve } from '../../vendor/fragment-kit-v0.12.1/tools/serve.mjs'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const cache = resolve(root, 'online/runtime/.cache')

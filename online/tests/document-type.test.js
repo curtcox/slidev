@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { it } from 'node:test'
 import { slidevDocument } from '../src/document-type.js'
-import { MAX_BYTES } from '../vendor/fragment-kit-v0.4.4/src/core/bytes.js'
-import { compress, decompress } from '../vendor/fragment-kit-v0.4.4/src/core/compression.js'
-import { createUrlState } from '../vendor/fragment-kit-v0.4.4/src/core/url-state.js'
+import { MAX_BYTES } from '../vendor/fragment-kit-v0.12.1/src/core/bytes.js'
+import { compress, decompress } from '../vendor/fragment-kit-v0.12.1/src/core/compression.js'
+import { createUrlState } from '../vendor/fragment-kit-v0.12.1/src/core/url-state.js'
 
 const url = 'https://curtcox.github.io/slidev/'
 const state = createUrlState({

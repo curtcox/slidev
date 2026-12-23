@@ -11,7 +11,7 @@ import { resolveOptions } from '../../../packages/slidev/node/options'
 import { templateTitleRendererMd } from '../../../packages/slidev/node/virtual/titles'
 import { createLayoutWrapperPlugin } from '../../../packages/slidev/node/vite/layoutWrapper'
 import { createMarkdownPlugin } from '../../../packages/slidev/node/vite/markdown'
-import { serve } from '../../vendor/fragment-kit-v0.4.4/tools/serve.mjs'
+import { serve } from '../../vendor/fragment-kit-v0.12.1/tools/serve.mjs'
 import languages from '../src/compiler/languages.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
@@ -236,7 +236,7 @@ async function main() {
       { cache: true },
     ]
     const results = await page.evaluate(`(async () => {
-      const { createSandbox } = await import(${JSON.stringify(new URL('vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs', url).href)});
+      const { createSandbox } = await import(${JSON.stringify(new URL('vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs', url).href)});
       const sandbox = createSandbox({origin:'opaque',execution:'frame',base:${JSON.stringify(url)},proxy:[${JSON.stringify(new URL('runtime/', url).href)}],
         source: ${JSON.stringify(compilerSource)}});
       try {

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Reporting a problem · Slidev Online</title>
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <nav aria-label="Site"><a href="../">Editor</a><a href="../gallery.html">Gallery</a><a href="index.html">Online docs</a></nav>
+  <main class="online-docs">
+<!-- Generated from problem-reports.md by npm run docs. -->
+<h1>Reporting a problem</h1>
+<p><strong>Report this problem</strong> beside an error, or the report buttons under <strong>More</strong>, tell the people who run the site what went wrong. Nothing is sent until you have seen it and choose to send it.</p>
+<p>On a site whose owner takes reports, <strong>Report a problem</strong> shows exactly what would be sent:</p>
+<ul>
+<li>the app's version, the page's path, your browser, language and screen size</li>
+<li>the last things you did: “opened a deck”, “rendered”, “the preview failed”, “downloaded”, “opened AI” and “opened Presenter”, with the number of slides and the kind of file</li>
+<li>errors the app itself showed you, and what you write yourself</li>
+</ul>
+<p>Your slides, styles, notes and the link's contents, which hold the deck, are left out. An error in a slide has no report button, since the message quotes the slide: copy it into the note if it matters. Passwords, keys, addresses and telephone numbers are removed. Read the text before you send it, since the app can't know which ordinary words are private.</p>
+<p>The report is encrypted on your device and carried by <a href="https://subetha.us/docs/problem-reports">SubEtha</a>. Only the site's owner, and people and agents they gave a key to, can read it. It is deleted after 30 days unless the page says otherwise. You need no account.</p>
+<p>Elsewhere, including a copy of this app whose owner takes no reports, the buttons open a longer form that you can copy, download or file as a GitHub issue. That form can include the deck, if you tick it.</p>
+<h2>For the owner of a copy</h2>
+<p>Set <code>feedback.problemReports</code> in <code>online/fragment-kit.config.json</code> to your own SubEtha topic, its public key and your site's address, then build again. The <a href="https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments/blob/v0.12.1/docs/bug-reports.md">Fragment Kit guide</a> lists the settings. Without it there is no <strong>Report a problem</strong> button.</p>
+  </main>
+</body>
+</html>

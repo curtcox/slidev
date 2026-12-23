@@ -10,7 +10,7 @@ import { gzipSync } from 'node:zlib'
 import { parseSync } from '@slidev/parser/core'
 import { chromium, firefox, webkit } from 'playwright'
 import YAML from 'yaml'
-import { serve } from '../../vendor/fragment-kit-v0.4.4/tools/serve.mjs'
+import { serve } from '../../vendor/fragment-kit-v0.12.1/tools/serve.mjs'
 import fontCatalog from '../src/font-catalog.json' with { type: 'json' }
 import { expectedErrors, missingComponents, titleComponents } from './corpus-expectations'
 

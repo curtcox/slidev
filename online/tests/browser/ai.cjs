@@ -218,7 +218,7 @@ async function main() {
 
     const references = await page.evaluate(async () => {
       const { slidevAiDocument } = await import('./src/ai-type.js')
-      const { parseSuite, validateReferences } = await import('./vendor/fragment-kit-v0.4.4/src/ai/index.js')
+      const { parseSuite, validateReferences } = await import('./vendor/fragment-kit-v0.12.1/src/ai/index.js')
       const suite = parseSuite(await (await fetch('./ai-suite.json')).json(), slidevAiDocument)
       await validateReferences(suite, slidevAiDocument)
       return suite.cases.map(item => item.id)
@@ -228,7 +228,7 @@ async function main() {
     // Only the editable files enter prompts. Preserve extensions through apply,
     // Undo and URL history, including a CSS update from an empty stylesheet.
     const extensionURL = await page.evaluate(async () => {
-      const { createConfig } = await import('./vendor/fragment-kit-v0.4.4/src/core/config.js')
+      const { createConfig } = await import('./vendor/fragment-kit-v0.12.1/src/core/config.js')
       const { createWorkspaceUrls } = await import('./src/links.js')
       const input = await (await fetch('./fragment-kit.config.json')).json()
       const urls = createWorkspaceUrls({
@@ -264,7 +264,7 @@ async function main() {
     await expect.poll(async () => (await getDocument()).slidev.css).toBe('h1 { color: purple }')
     const fromURL = () => page.evaluate(async () => {
       const { slidevDocument } = await import('./src/document-type.js')
-      const { createUrlState } = await import('./vendor/fragment-kit-v0.4.4/src/core/url-state.js')
+      const { createUrlState } = await import('./vendor/fragment-kit-v0.12.1/src/core/url-state.js')
       return createUrlState({ config: {}, type: slidevDocument }).parse(location.href).doc
     })
     assert.deepEqual((await fromURL()).slidev.future, { private: 'preserved extension' })

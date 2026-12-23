@@ -1,4 +1,4 @@
-import { bytes, MAX_BYTES } from '../vendor/fragment-kit-v0.4.4/src/core/bytes.js'
+import { bytes, MAX_BYTES } from '../vendor/fragment-kit-v0.12.1/src/core/bytes.js'
 
 function isPlainObject(value) {
   if (value === null || typeof value !== 'object')

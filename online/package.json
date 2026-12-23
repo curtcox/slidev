@@ -10,8 +10,8 @@
     "check": "node scripts/check.mjs",
     "gallery:check": "node scripts/gen-examples.mjs --check && node scripts/render-gallery.mjs --check",
     "docs": "node scripts/render-docs.mjs",
-    "offline": "node vendor/fragment-kit-v0.4.4/tools/offline-assets.mjs --config dist/offline.config.json",
-    "serve": "node vendor/fragment-kit-v0.4.4/tools/serve.mjs --root dist",
+    "offline": "node vendor/fragment-kit-v0.12.1/tools/offline-assets.mjs --config dist/offline.config.json",
+    "serve": "node vendor/fragment-kit-v0.12.1/tools/serve.mjs --root dist",
     "examples": "node scripts/gen-examples.mjs",
     "gallery": "node scripts/render-gallery.mjs"
   },

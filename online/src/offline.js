@@ -1,5 +1,6 @@
-import { OfflineClient } from '../vendor/fragment-kit-v0.4.4/src/offline/client.js'
-import { element } from '../vendor/fragment-kit-v0.4.4/src/ui/dialog.js'
+import { OfflineClient } from '../vendor/fragment-kit-v0.12.1/src/offline/client.js'
+import { element } from '../vendor/fragment-kit-v0.12.1/src/ui/dialog.js'
+import { showFailure } from '../vendor/fragment-kit-v0.12.1/src/ui/on-error.js'
 
 export function mountOffline({ container, statusNode, onBeforeActivate = () => {} }) {
   const repairButton = element('button', 'Repair offline copy', {
@@ -56,7 +57,7 @@ export function mountOffline({ container, statusNode, onBeforeActivate = () => {
       return result
     }).catch((error) => {
       initPromise = undefined
-      statusNode.textContent = error?.message || 'Offline copy unavailable'
+      showFailure(statusNode, error ?? new Error('Offline copy unavailable'), { doing: 'Setting up the offline copy' })
       return { ready: false, error: error?.message }
     })
     return initPromise
@@ -73,7 +74,7 @@ export function mountOffline({ container, statusNode, onBeforeActivate = () => {
       await ensureClient().repair()
     }
     catch (error) {
-      statusNode.textContent = error?.message || 'Offline repair failed.'
+      showFailure(statusNode, error ?? new Error('Offline repair failed.'), { doing: 'Repairing the offline copy' })
     }
     finally {
       repairing = false

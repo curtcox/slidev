@@ -1,4 +1,4 @@
-import { mountMobileTabs } from '../vendor/fragment-kit-v0.4.4/src/ui/mobile-tabs.js'
+import { mountMobileTabs } from '../vendor/fragment-kit-v0.12.1/src/ui/mobile-tabs.js'
 
 export function mountWorkspace({ onPrevious, onNext, onDark, onOverview }) {
   const tabs = mountMobileTabs({

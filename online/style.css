@@ -21,6 +21,11 @@ main {
   max-width: none;
   padding: 0;
 }
+.action-bar {
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--fk-border);
+  background: var(--fk-panel);
+}
 .workspace-heading {
   display: flex;
   align-items: baseline;

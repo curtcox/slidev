@@ -15,11 +15,11 @@ From the repository root after `pnpm install --frozen-lockfile` and `pnpm build`
 ```sh
 # Verify released HashBin SDK v0.6.0 mounting, interaction, and offline reload
 node online/spikes/phase-0/run.mjs \
-  --sdk-release online/vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs
+  --sdk-release online/vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs
 
 # Compare five starter slides in default and seriph against slidev build
 node online/spikes/phase-0/fidelity.mjs \
-  --sdk-release online/vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs \
+  --sdk-release online/vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs \
   --skip-performance
 ```
 

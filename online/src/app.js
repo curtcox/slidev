@@ -1,12 +1,14 @@
 import { inspectDocument } from '../runtime/editor/document.js'
-import { createConfig } from '../vendor/fragment-kit-v0.4.4/src/core/config.js'
-import { createStorage } from '../vendor/fragment-kit-v0.4.4/src/core/storage.js'
-import { LocalDrafts } from '../vendor/fragment-kit-v0.4.4/src/drafts/local-drafts.js'
-import { HashBinPanel } from '../vendor/fragment-kit-v0.4.4/src/hashbin/panel.js'
-import { HashBinStore } from '../vendor/fragment-kit-v0.4.4/src/hashbin/store.js'
-import { createShareDialog } from '../vendor/fragment-kit-v0.4.4/src/share/share-dialog.js'
-import { element } from '../vendor/fragment-kit-v0.4.4/src/ui/dialog.js'
-import { createShell } from '../vendor/fragment-kit-v0.4.4/src/ui/shell.js'
+import { createConfig } from '../vendor/fragment-kit-v0.12.1/src/core/config.js'
+import { recordStep } from '../vendor/fragment-kit-v0.12.1/src/core/runtime-context.js'
+import { createStorage } from '../vendor/fragment-kit-v0.12.1/src/core/storage.js'
+import { LocalDrafts } from '../vendor/fragment-kit-v0.12.1/src/drafts/local-drafts.js'
+import { HashBinPanel } from '../vendor/fragment-kit-v0.12.1/src/hashbin/panel.js'
+import { HashBinStore } from '../vendor/fragment-kit-v0.12.1/src/hashbin/store.js'
+import { createShareDialog } from '../vendor/fragment-kit-v0.12.1/src/share/share-dialog.js'
+import { element } from '../vendor/fragment-kit-v0.12.1/src/ui/dialog.js'
+import { showFailure } from '../vendor/fragment-kit-v0.12.1/src/ui/on-error.js'
+import { createShell } from '../vendor/fragment-kit-v0.12.1/src/ui/shell.js'
 import { createEditors } from './editor.js'
 import { createFileDialogs } from './files.js'
 import { createDocumentLoader, createWorkspaceUrls } from './links.js'
@@ -15,12 +17,13 @@ import { createSlideOverview } from './overview.js'
 import { createPresenterChannel } from './presenter-sync.js'
 import { createPreviewBridge } from './preview-bridge.js'
 import { mountWorkspace } from './workspace.js'
+import '../vendor/fragment-kit-v0.12.1/src/feedback/panel.js'
 
 const status = document.querySelector('#preview-status')
 async function main() {
   const params = new URLSearchParams(location.search)
   if ((params.has('code') && params.has('state')) || (params.has('error') && window.opener)) {
-    const { handleAiCallback } = await import('../vendor/fragment-kit-v0.4.4/src/ai/connections/oauth.js')
+    const { handleAiCallback } = await import('../vendor/fragment-kit-v0.12.1/src/ai/connections/oauth.js')
     if (handleAiCallback())
       return
   }
@@ -61,6 +64,8 @@ async function main() {
   const reportError = (message) => {
     status.textContent = message
   }
+  // For errors that may be the app's own. What a slide's code or source causes goes to reportError.
+  const failed = (error, doing) => showFailure(status, error, { doing })
   const urlState = createWorkspaceUrls({
     config,
     getSlide: () => slide,
@@ -243,11 +248,13 @@ async function main() {
       else if (state === 'rendered') {
         total = detail.slides
         status.textContent = 'Slides ready'
+        recordStep('rendered', { slides: total })
         editors.annotate('')
         sendPresenterDocument()
       }
       else {
         total = 0
+        recordStep('the preview failed')
         sendPresenterPosition()
       }
       updateNavigation()
@@ -336,6 +343,7 @@ async function main() {
     const url = new URL('presenter.html', location.href)
     url.searchParams.set('session', presenterSession)
     const popup = window.open(url.href, 'slidevonline-presenter')
+    recordStep('opened Presenter')
     if (!popup)
       reportError('Allow popups to open Presenter view in a second window.')
     else
@@ -384,76 +392,101 @@ async function main() {
         throw error
       })
       ai = await aiLoading
+      recordStep('opened AI', { for: action })
       await ai[action]()
     }
-    catch (error) { reportError(error.message) }
+    catch (error) { failed(error, 'Opening AI') }
   }
   const shell = createShell({
     config,
     actions: [
-      { label: 'Render', id: 'render', onClick: renderAction },
-      { label: 'Present', id: 'present', onClick: present },
+      {
+        label: 'Render',
+        id: 'render',
+        primary: true,
+        onClick: renderAction,
+      },
+      {
+        label: 'Present',
+        id: 'present',
+        primary: true,
+        onClick: present,
+      },
       {
         label: 'Presenter',
         id: 'presenter',
+        primary: true,
         extra: true,
         onClick: openPresenter,
       },
       {
         label: 'Share',
         id: 'share',
+        primary: true,
         onClick: () => safely(() => share.open()),
       },
       {
         label: 'QR',
         id: 'qr',
+        primary: true,
         extra: true,
-        onClick: () => { void openQr().catch(error => reportError(error.message)) },
+        onClick: () => { void openQr().catch(error => failed(error, 'Making a QR code')) },
       },
       {
         label: 'Save to HashBin',
         id: 'save',
+        primary: true,
         extra: true,
         onClick: () => hashbin.openSave(),
       },
       {
         label: 'Open',
         id: 'open',
+        primary: true,
         extra: true,
         onClick: () => openDialog.open(),
       },
       {
         label: 'Download',
         id: 'download',
+        primary: true,
         extra: true,
         onClick: () => downloads.open(),
       },
       {
         label: 'Print / PDF',
         id: 'print-pdf',
+        primary: true,
         extra: true,
         onClick: () => downloads.open(),
       },
       {
         label: 'Ask AI',
         id: 'ask-ai',
+        primary: true,
         extra: true,
         onClick: () => { void openAi('ask') },
       },
       {
         label: 'AI settings',
         id: 'ai-settings-action',
+        primary: true,
         extra: true,
         onClick: () => { void openAi('settings') },
       },
       {
         label: 'Compare models',
         id: 'ai-compare-action',
+        primary: true,
         extra: true,
         onClick: () => { void openAi('compare') },
       },
     ],
   })
+  // The kit's bar stays one slim line; the deck's own actions have the row below it.
+  const actionBar = element('div', null, { className: 'fk-compact action-bar' })
+  actionBar.append(shell.toolbar)
+  shell.header.after(actionBar)
   for (const [label, href] of [
     ['Slidev docs', 'https://sli.dev/guide/'],
     ['Syntax', 'https://sli.dev/guide/syntax'],
@@ -469,9 +502,10 @@ async function main() {
     try {
       return work()
     }
-    catch (error) { reportError(error.message) }
+    catch (error) { failed(error, 'Sharing') }
   }
   function opened(doc, options = {}) {
+    recordStep('opened a deck', { from: options.kind ?? (options.savedCid ? 'cid' : 'file or draft') })
     ai?.cancel()
     overview.close()
     clearTimeout(timer)
@@ -529,8 +563,8 @@ async function main() {
       urlState.cancel()
       status.textContent = 'Opening document…'
     },
-    onError(message) {
-      reportError(message)
+    onError(_message, error) {
+      failed(error, 'Opening the link')
       startOffline?.()
     },
   })
@@ -571,7 +605,7 @@ async function main() {
   })
   async function openQr() {
     // The scanner is optional. Loading a deck must not fetch or parse it.
-    const { createQrDialog } = await import('../vendor/fragment-kit-v0.4.4/src/qr/qr-dialog.js')
+    const { createQrDialog } = await import('../vendor/fragment-kit-v0.12.1/src/qr/qr-dialog.js')
     qr ??= createQrDialog({
       config,
       urlState,
@@ -608,6 +642,7 @@ async function main() {
       writeURL()
     },
     onError: reportError,
+    onFailure: failed,
   })
   openDialog = files.open
   downloads = files.downloads
@@ -663,5 +698,5 @@ async function main() {
 }
 void main().catch((error) => {
   document.body.dataset.ready = 'false'
-  status.textContent = String(error.message).slice(0, 2000)
+  showFailure(status, error, { doing: 'Starting the editor' })
 })

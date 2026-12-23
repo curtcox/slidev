@@ -1,6 +1,6 @@
-import { createConfig } from '../vendor/fragment-kit-v0.4.4/src/core/config.js'
-import { createUrlState } from '../vendor/fragment-kit-v0.4.4/src/core/url-state.js'
-import { mountGallery } from '../vendor/fragment-kit-v0.4.4/src/gallery/gallery.js'
+import { createConfig } from '../vendor/fragment-kit-v0.12.1/src/core/config.js'
+import { createUrlState } from '../vendor/fragment-kit-v0.12.1/src/core/url-state.js'
+import { mountGallery } from '../vendor/fragment-kit-v0.12.1/src/gallery/gallery.js'
 import { slidevDocument } from './document-type.js'
 import { examples } from './examples.js'
 

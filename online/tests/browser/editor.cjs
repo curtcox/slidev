@@ -24,7 +24,7 @@ async function main() {
   const source = () => page.evaluate(() => globalThis.ace.edit('markdown-editor').getValue())
   const edit = src => page.evaluate(src => globalThis.ace.edit('markdown-editor').setValue(src, -1), src)
   const build = (doc, options = {}) => page.evaluate(async ({ doc, options }) => {
-    const { createConfig } = await import('./vendor/fragment-kit-v0.4.4/src/core/config.js')
+    const { createConfig } = await import('./vendor/fragment-kit-v0.12.1/src/core/config.js')
     const { createWorkspaceUrls } = await import('./src/links.js')
     const input = await (await fetch('fragment-kit.config.json')).json()
     const config = createConfig({ ...input, canonicalOrigin: input.recoveryOrigin })
@@ -97,9 +97,9 @@ async function main() {
     await page.locator('#share-run').uncheck()
     const shared = await page.locator('#share-link').inputValue()
     const sharedDoc = await page.evaluate(async (href) => {
-      const { createDocuments } = await import('./vendor/fragment-kit-v0.4.4/src/core/envelope.js')
+      const { createDocuments } = await import('./vendor/fragment-kit-v0.12.1/src/core/envelope.js')
       const { slidevDocument } = await import('./src/document-type.js')
-      const { decompress } = await import('./vendor/fragment-kit-v0.4.4/src/core/compression.js')
+      const { decompress } = await import('./vendor/fragment-kit-v0.12.1/src/core/compression.js')
       return createDocuments(slidevDocument).parse(decompress(new URL(href).hash.slice(4)))
     }, shared)
     assert.deepEqual(sharedDoc.slidev, {
@@ -152,7 +152,7 @@ async function main() {
     await expect(page.locator('#hashbin-confirm')).toBeEnabled()
     await page.locator('#hashbin-dialog .fk-close').click()
     const cid = await page.evaluate(async () => {
-      const { computeCID } = await import('./vendor/fragment-kit-v0.4.4/src/core/cid.js')
+      const { computeCID } = await import('./vendor/fragment-kit-v0.12.1/src/core/cid.js')
       return computeCID('# Inline CID')
     })
     await page.goto(`${base}#${cid}`)
@@ -163,7 +163,7 @@ async function main() {
     assert.equal(await page.locator('#qr-code svg').count(), 1)
     await page.locator('#qr-dialog .fk-close').click()
     const forged = await page.evaluate(async () => {
-      const { computeCID } = await import('./vendor/fragment-kit-v0.4.4/src/core/cid.js')
+      const { computeCID } = await import('./vendor/fragment-kit-v0.12.1/src/core/cid.js')
       return computeCID('# Wrong saved deck '.repeat(20))
     })
     await context.route(`https://256t.us/${forged}`, route => route.fulfill({ body: '# Forged content', contentType: 'text/plain' }))

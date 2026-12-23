@@ -1,4 +1,4 @@
-import { createDialog, element } from '../vendor/fragment-kit-v0.4.4/src/ui/dialog.js'
+import { createDialog, element } from '../vendor/fragment-kit-v0.12.1/src/ui/dialog.js'
 
 /** Titles stay inert on the editor origin; opening the grid never runs a slide. */
 export function createSlideOverview({ getSlides, getPosition, onSelect }) {

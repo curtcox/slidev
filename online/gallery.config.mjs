@@ -1,6 +1,6 @@
 import process from 'node:process'
 import { examples } from './src/examples.js'
-import { walk } from './vendor/fragment-kit-v0.4.4/tools/lib.mjs'
+import { walk } from './vendor/fragment-kit-v0.12.1/tools/lib.mjs'
 
 export default {
   output: 'gallery',
@@ -12,7 +12,7 @@ export default {
     'src/document-type.js',
     'gallery.html',
     'style.css',
-    'vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs',
+    'vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs',
     ...(await walk(new URL('runtime/dist/', import.meta.url).pathname)).map(file => `runtime/dist/${file}`),
   ],
   async renderCover(page, example) {

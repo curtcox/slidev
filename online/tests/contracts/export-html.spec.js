@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { adapter, ready } from '../../vendor/fragment-kit-v0.4.4/testing/contract/adapter.js'
+import { adapter, ready } from '../../vendor/fragment-kit-v0.12.1/testing/contract/adapter.js'
 
 test('exports self-contained, script-free printable HTML with all slides, clicks revealed, math, diagrams and escaped notes', async ({ page, context }) => {
   await ready(page)

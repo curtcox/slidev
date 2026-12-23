@@ -1,6 +1,6 @@
 # Slidev Online
 
-Browser-based editor and presenter for Slidev decks, built on [Fragment Kit](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments) (`v0.4.4`) and the real Slidev Vue client.
+Browser-based editor and presenter for Slidev decks, built on [Fragment Kit](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments) (`v0.12.1`) and the real Slidev Vue client.
 
 - **Canonical origin:** [https://slides.hashbin.page/](https://slides.hashbin.page/) (HashBin saving and isolated AI host)
 - **Recovery origin:** [https://curtcox.github.io/slidev/](https://curtcox.github.io/slidev/) (GitHub Pages mirror)
@@ -10,7 +10,7 @@ Browser-based editor and presenter for Slidev decks, built on [Fragment Kit](htt
 
 Slidev Online separates the editor shell from untrusted deck execution:
 
-- **Editor shell (`index.html`, `presenter.html`, `gallery.html`, `src/`)** — buildless native ES modules using vendored Fragment Kit (`vendor/fragment-kit-v0.4.4/`, including HashBin SDK `v0.6.0`) and Ace (`vendor/ace-1.43.3/`). Vendored kit bytes are immutable; upgrade only with `vendor-sync.mjs`. CI checks the vendor pin against the published release manifest via `kit-check.yml@v2`.
+- **Editor shell (`index.html`, `presenter.html`, `gallery.html`, `src/`)** — buildless native ES modules using vendored Fragment Kit (`vendor/fragment-kit-v0.12.1/`, including HashBin SDK `v0.6.0`) and Ace (`vendor/ace-1.43.3/`). Vendored kit bytes are immutable; upgrade only with `vendor-sync.mjs`. CI checks the vendor pin against the published release manifest via `kit-check.yml@v2`.
 - **Slidev runtime (`runtime/`, workspace package `@slidev/online-runtime`)** — a Vite build from `packages/*` that runs strictly inside an opaque SDK iframe (`sandbox="allow-scripts"`, origin `null`) with no access to the editor document, storage, or cookies.
 - **Editor parser bundle (`runtime/editor/document.js`)** — parse-only bundle used on the editor origin for slide boundaries, titles, speaker notes, and bounded drag-position patches without executing author code.
 

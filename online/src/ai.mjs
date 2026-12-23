@@ -1,6 +1,6 @@
-import { createAi, createAiSettings, createAskPanel, createCompareModels } from '../vendor/fragment-kit-v0.4.4/src/ai/index.js'
-import { createStorage } from '../vendor/fragment-kit-v0.4.4/src/core/storage.js'
-import { createDialog, element } from '../vendor/fragment-kit-v0.4.4/src/ui/dialog.js'
+import { createAi, createAiSettings, createAskPanel, createCompareModels } from '../vendor/fragment-kit-v0.12.1/src/ai/index.js'
+import { createStorage } from '../vendor/fragment-kit-v0.12.1/src/core/storage.js'
+import { createDialog, element } from '../vendor/fragment-kit-v0.12.1/src/ui/dialog.js'
 import { checkSlidevProposal } from './ai-check.js'
 import { slidevAiDocument } from './ai-type.js'
 
@@ -8,7 +8,7 @@ import { slidevAiDocument } from './ai-type.js'
 export async function mountAi({ config, getSnapshot, getFingerprint, onApply, urlState }) {
   const stylesheet = element('link', null, {
     rel: 'stylesheet',
-    href: new URL('../vendor/fragment-kit-v0.4.4/src/ai/ui/ai.css', import.meta.url).href,
+    href: new URL('../vendor/fragment-kit-v0.12.1/src/ai/ui/ai.css', import.meta.url).href,
   })
   document.head.append(stylesheet)
   const storage = createStorage({ prefix: config.storagePrefix })

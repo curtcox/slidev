@@ -6,9 +6,11 @@ export default {
   draftKey: 'slidevonline:draft',
   share: '#share',
   qr: '#qr',
-  kitURL: './vendor/fragment-kit-v0.4.4/src/index.js',
+  kitURL: './vendor/fragment-kit-v0.12.1/src/index.js',
   tabs: ['Slides', 'Markdown', 'CSS'],
   cachePrefix: 'slidevonline-',
+  // Only the store's SDK: the preview runs in the sandbox of the v0.6.0 one.
+  installHashBinMock: (context, source) => context.route('**/vendor/hashbin-sdk-v0.7.0.mjs', route => route.fulfill({ body: source, contentType: 'text/javascript' })),
   configureHashBin: async (context, clientId) => {
     await context.route('**/fragment-kit.config.json', async (route) => {
       const response = await route.fetch()
@@ -21,7 +23,7 @@ export default {
     })
   },
   build: (page, doc, canonical = false) => page.evaluate(async ({ doc, canonical }) => {
-    const { createConfig } = await import('./vendor/fragment-kit-v0.4.4/src/core/config.js')
+    const { createConfig } = await import('./vendor/fragment-kit-v0.12.1/src/core/config.js')
     const { createWorkspaceUrls } = await import('./src/links.js')
     const input = await (await fetch('fragment-kit.config.json')).json()
     const config = createConfig({ ...input, canonicalOrigin: input.recoveryOrigin })

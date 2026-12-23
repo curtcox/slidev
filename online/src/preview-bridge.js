@@ -1,5 +1,5 @@
 import { applyDragPatches, dragPatchKey, parseDragPatch } from '../runtime/editor/document.js'
-import { createSandbox } from '../vendor/fragment-kit-v0.4.4/vendor/hashbin-sdk-v0.6.0.mjs'
+import { createSandbox } from '../vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.6.0.mjs'
 import { slidevDocument } from './document-type.js'
 import { readErrorLocation } from './error-location.js'
 import { fetchRuntimeAsset } from './runtime-assets.js'
