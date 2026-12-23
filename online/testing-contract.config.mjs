@@ -58,7 +58,9 @@ export default {
     }, value)
     // The save contracts list every request made after an edit. The preview's own blob: modules must have loaded by then.
     if (saving.has(page.context()) && typeof value === 'string') {
-      await page.frameLocator('#preview iframe').locator('h1', { hasText: value.replace(/^# /, '').slice(0, 12) }).waitFor()
+      await page.frameLocator('#preview iframe').locator('h1', {
+        hasText: value.replace(/^# /, '').slice(0, 12),
+      }).waitFor()
       await page.locator('body[data-ready="true"]').waitFor()
     }
   },
