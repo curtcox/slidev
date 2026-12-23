@@ -1,3 +1,5 @@
+const saving = new WeakSet()
+
 export default {
   source: text => `# ${text}`,
   ready: 'body[data-editor-ready="true"]',
@@ -10,7 +12,10 @@ export default {
   tabs: ['Slides', 'Markdown', 'CSS'],
   cachePrefix: 'slidevonline-',
   // Only the store's SDK: the preview runs in the sandbox of the v0.6.0 one.
-  installHashBinMock: (context, source) => context.route('**/vendor/hashbin-sdk-v0.7.0.mjs', route => route.fulfill({ body: source, contentType: 'text/javascript' })),
+  installHashBinMock: async (context, source) => {
+    saving.add(context)
+    await context.route('**/vendor/hashbin-sdk-v0.7.0.mjs', route => route.fulfill({ body: source, contentType: 'text/javascript' }))
+  },
   configureHashBin: async (context, clientId) => {
     await context.route('**/fragment-kit.config.json', async (route) => {
       const response = await route.fetch()
@@ -51,5 +56,10 @@ export default {
         globalThis.ace.edit('css-editor').setValue(value.slidev?.css ?? '', -1)
       }
     }, value)
+    // The save contracts list every request made after an edit. The preview's own blob: modules must have loaded by then.
+    if (saving.has(page.context()) && typeof value === 'string') {
+      await page.frameLocator('#preview iframe').locator('h1', { hasText: value.replace(/^# /, '').slice(0, 12) }).waitFor()
+      await page.locator('body[data-ready="true"]').waitFor()
+    }
   },
 }
