@@ -1,6 +1,6 @@
 # Slidev (curtcox fork): work
 
-The work list for this fork, in [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md):
+The work list for this fork, in [Tasklines](https://github.com/curtcox/todo/blob/v0.2.0/docs/formats/tasklines.md):
 the only record of what is done and what is left. Each task below has a self-contained plan in
 [plans/](plans/README.md): read it fully, run its drift check first, and honor its STOP conditions.
 [online/README.md](online/README.md) covers Slidev Online. Agents: see "Work tracking" in
