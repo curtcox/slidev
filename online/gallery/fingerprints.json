@@ -93,7 +93,7 @@
     "runtime/dist/monaco/monaco.css": "789a384368b300e8adf50dfaa59825d29d98b668aec1f57f2218951a4da4bd59",
     "runtime/dist/monaco/monaco.js": "b2ba1ad7a18a50d69626d8369a01864d9e38ca5ece7489bccba615c5d416be3e",
     "runtime/dist/sandbox.css": "fa6e721f0a66a2e34bfeac6a0f1adadf2d0aec49c901dc4b943ca6c3169905bf",
-    "runtime/dist/sandbox.js": "66cb026029e2660593e285785e1ce76fdf0c787a4d728612d95eb947ff25c4d3",
+    "runtime/dist/sandbox.js": "f96435be3ec39460eaad57584c6fdb847a34e32f0d938a925e172a6c9c6f6645",
     "runtime/dist/theme-audit.json": "da95cef7d63b893a029717f7a95cc3bb18b7d8e8d992464974ae82ef35a14db5"
   },
   "renderer": "6b741b1c8d7f4567bdca388d8ad02bd3780778901abd75bf22dae160518c6236",
