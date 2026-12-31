@@ -24,7 +24,7 @@ Applying a proposal pauses rendering and saves a draft. Its URL also keeps rende
 
 Spending caps start at zero. Set your total, daily and monthly caps before sending a paid request. Review the destination and allow sending the document before each request. Unknown model prices require a positive maximum cost for that call. Use provider limits as well because the browser ledger cannot enforce your provider bill.
 
-At the canonical origin ([slides.hashbin.page](https://slides.hashbin.page/)), provider connections run through a separate isolated AI host (`https://ai.hashbin.page/slides-v0.4.4/`), keeping connected keys off the editor origin. The GitHub Pages recovery copy ([curtcox.github.io/slidev](https://curtcox.github.io/slidev/)) and local development servers use direct connections where scripts on the editor page can access a connected key during that session. Unrecognized deployment URLs offer paste handoff only.
+At the canonical origin ([slides.hashbin.page](https://slides.hashbin.page/)), provider connections run through a separate isolated AI host (`https://ai.hashbin.page/slides-v0.4.4-2026-12/`), keeping connected keys off the editor origin. The GitHub Pages recovery copy ([curtcox.github.io/slidev](https://curtcox.github.io/slidev/)) and local development servers use direct connections where scripts on the editor page can access a connected key during that session. Unrecognized deployment URLs offer paste handoff only.
 
 Add a local model in **AI settings** to use a server on `localhost` or `127.0.0.1`. The page permits HTTP and HTTPS loopback connections. Browser models require explicit inspection, download approval and compatible hardware. The optional browser engine is not part of the automatic offline download.
 

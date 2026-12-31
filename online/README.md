@@ -60,7 +60,7 @@ Slidev Online separates the editor shell from untrusted deck execution:
 
 - **Ask AI**, **AI settings**, and **Compare models** load lazily on explicit user clicks.
 - Supports paste handoff, provider connections (OpenAI, OpenRouter, Anthropic, Gemini), local loopback servers, optional browser models, spending caps, six-task model comparisons (`ai-suite.json`), and Undo.
-- `https://slides.hashbin.page/` connects through the isolated AI host (`https://ai.hashbin.page/slides-v0.4.4/`). `https://curtcox.github.io/slidev/` and localhost servers use direct connections; unrecognized origins allow paste handoff only.
+- `https://slides.hashbin.page/` connects through the isolated AI host (`https://ai.hashbin.page/slides-v0.4.4-2026-12/`). `https://curtcox.github.io/slidev/` and localhost servers use direct connections; unrecognized origins allow paste handoff only.
 - **Check proposal** (`src/ai-check.js`) compiles every visible slide in a disposable opaque sandbox without executing author modules, reporting Vue/CSS errors before destroying the frame.
 - Accepting a proposal pauses rendering, commits a `?run=0` URL, and leaves document extension fields outside prompts and unchanged. See [docs/ai.md](docs/ai.md).
 
@@ -155,4 +155,4 @@ npm run gallery:check
 
 - `node scripts/build.mjs --release` requires a clean committed checkout, stages `dist/`, writes `release.json` (`commit`, `dirty: false`), generates `offline-assets.js`, and adds `.nojekyll`.
 - Pushing changes under `online/**` or `packages/**` to `main` triggers `.github/workflows/online-deploy.yml`, which runs all tests (`online-test.yml`, including the Chromium visual fidelity gate and `kit-check.yml@v2`) before deploying the GitHub Pages recovery origin.
-- The canonical origin (`https://slides.hashbin.page/`) and its AI host (`https://ai.hashbin.page/slides-v0.4.4/`) are published from `curtcox/hashbin.org`.
+- The canonical origin (`https://slides.hashbin.page/`) and its AI host (`https://ai.hashbin.page/slides-v0.4.4-2026-12/`) are published from `curtcox/hashbin.org`.

@@ -11,7 +11,7 @@
   "sandboxDomBootstrapHash": "sha256-MHba4tiwcOxYIRSdlDypRezjguFpToZsa3QmTEaBzAI=",
   "ai": {
     "deployments": {
-      "https://slides.hashbin.page/": { "connection": "host", "host": "https://ai.hashbin.page/slides-v0.4.4/" },
+      "https://slides.hashbin.page/": { "connection": "host", "host": "https://ai.hashbin.page/slides-v0.4.4-2026-12/" },
       "https://curtcox.github.io/slidev/": { "connection": "direct" },
       "http://127.0.0.1:8000/": { "connection": "direct" },
       "http://localhost/": { "connection": "direct" },
@@ -20,11 +20,12 @@
     "routes": ["paste", "openai", "openrouter", "anthropic", "gemini", "local", "browser"],
     "budget": { "total": 0, "day": 0, "month": 0 },
     "models": [{
-      "ref": "openai:gpt-4.1-mini-2025-04-14",
+      "ref": "openai:gpt-6-luna",
+      "name": "GPT-6 Luna",
       "capabilities": ["generate", "decide"],
       "destination": "OpenAI",
-      "pinned": true,
-      "prices": { "input": 0.4, "output": 1.6 }
+      "pinned": false,
+      "prices": { "input": 0.1, "output": 0.5 }
     }]
   }
 }
