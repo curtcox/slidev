@@ -198,6 +198,9 @@ export function createSlidesLoader(
         }, 1)
       }
 
+      // Wait for this before telling clients anything, so that the messages, data and utils change together.
+      const newUtils = await createDataUtils({ ...options, data: newData })
+
       const length = Math.min(data.slides.length, newData.slides.length)
 
       // Only titles are baked into `/@slidev/title-renderer.md`. Invalidating that
@@ -240,7 +243,7 @@ export function createSlidesLoader(
       }
 
       Object.assign(data, newData)
-      Object.assign(utils, await createDataUtils(options))
+      Object.assign(utils, newUtils)
 
       if (titlesChanged)
         moduleIds.add(templateTitleRendererMd.id)
