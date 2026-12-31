@@ -19,11 +19,13 @@ follows plans/README.md: by leverage, with its dependency notes as `after:` wher
 - [ ] Plan 009: lower-bound and NaN validation in `parseRangeString` ^p009
 - [ ] Plan 010: harden `getSlidePath` against an unknown slide ^p010
       Touches `packages/client/logic/slides.ts` like plan 020; keep both changes.
-- [ ] Plan 012: fix the no-op HMR `utils` refresh (missing `await`) ^p012
+- [x] Plan 012: fix the no-op HMR `utils` refresh (missing `await`) ^p012 done:2026-12-31
       See its STOP condition on cost; plan 024 reduces it.
+  Done 2026-12-31. The refresh costs about 1 ms a save (highlighting and roots are cached), so the STOP condition on cost does not apply.
 - [ ] Plan 013: a free port and guaranteed cleanup for build's temporary servers ^p013
 - [ ] Plan 019: key the `getRoots()` cache by entry ^p019
-- [ ] Plan 020: an O(1) slide lookup map, fixing the O(n²) TOC ^p020
+- [x] Plan 020: an O(1) slide lookup map, fixing the O(n²) TOC ^p020 done:2026-12-31
+  Done 2026-12-31: packages/client/logic/slideLookup.ts; the first slide keeps a repeated alias, as before.
 - [ ] Plan 021: consolidate the two `addToTree` TOC builders into `buildTocTree` ^p021
       Re-run plan 022's tests after whichever lands second.
 - [ ] Plan 023: decompose the god functions in `export.ts` and `cli.ts` ^p023 after:p022

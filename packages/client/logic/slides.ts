@@ -3,14 +3,15 @@ import { tryOnMounted } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import { slides } from '#slidev/slides'
 import { useSlideContext } from '../context'
+import { buildSlideLookup } from './slideLookup'
 import { getSlideRoutePath } from './slidePath'
 
 export { slides }
 
+const slideLookup = computed(() => buildSlideLookup(slides.value))
+
 export function getSlide(no: number | string) {
-  return slides.value.find(
-    s => (s.no === +no || s.meta.slide?.frontmatter.routeAlias === no),
-  )
+  return slideLookup.value(no)
 }
 
 export function getSlidePath(
